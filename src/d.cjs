@@ -1,0 +1,1 @@
+const fs=require('fs');let t=fs.readFileSync('t.cjs','utf8');t=t.replace("__g.draw()","for(const z of __g.zones){for(const c of z.g.children)if(c.material.blending===5)c.visible=o.neon!==0};__g.draw()");fs.writeFileSync('t2.cjs',t)

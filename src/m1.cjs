@@ -1,0 +1,5 @@
+const L=require('./lib.cjs');(async()=>{const{b,p}=await L.open({save:{g:{powers:['crow','fist'],caches:[],shards:2,total:12,wins:2,losses:1,streak:0,play:900,origin:'force',news:[],hint:9}}});const ev=(f,a)=>p.evaluate(f,a);
+const spots=process.argv[2]?JSON.parse(process.argv[2]):[['c0',56,20,3.14],['c1',118,30,3.14],['c2',-118,-40,0.1],['c3',-56,-118,1.57],['c4',184,-30,.6],['c5',87,150,3.6],['c6',-150,68,1.2],['c7',0,-100,3.14]];
+await ev(()=>{__g.enter();run(5);__g.E().bots.forEach(b=>b.on=false)});
+for(const[n,x,z,a,pt]of spots){const q=await ev(async([x,z,a,pt])=>{__g.set({p:[x,-z],yaw:a+Math.PI,camYaw:a,pitch:pt??.03});run(20);const t=performance.now();for(let i=0;i<14;i++){__g.draw();await new Promise(r=>setTimeout(r,30));run(1)}__g.set({camYaw:a});run(2);const I=__g.info;I.autoReset=false;I.reset();__g.draw();const R=[I.render.calls,I.render.triangles];I.autoReset=true;return[...R,__g.E().shown,__g.pos.x|0,__g.pos.z|0,__g.E().lvl]},[x,z,a,pt]);console.log(n,q.join(' '));await p.waitForTimeout(400);await p.screenshot({path:n+'.png'})}
+await b.close()})()

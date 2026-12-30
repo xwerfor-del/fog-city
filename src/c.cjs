@@ -1,0 +1,15 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true});const p=await c.newPage();let net=[];p.on('request',r=>/pack/.test(r.url())&&net.push(r.url().split('/').pop()));p.on('console',m=>/Driver/.test(m.text())||console.log(m.text().slice(0,600)));p.on('pageerror',e=>console.log('ERR',e.message));
+await c.route('https://cdn.jsdelivr.net/npm/three@*/**',r=>{const u=r.request().url().replace(/.*three@[^/]+/,'node_modules/three');r.fulfill({body:fs.readFileSync(u),contentType:'text/javascript'})});
+const open=async()=>{await p.goto('http://127.0.0.1:8124/alley/out/');await p.waitForFunction(()=>window.__g,null,{timeout:200000});await p.evaluate(()=>{__g.stop();__g.enter()});await p.waitForFunction(()=>__g.ready(),null,{timeout:200000})};
+await open();await p.waitForTimeout(2500);console.log('first load',net.join());net=[];
+const r=await p.evaluate(()=>{const ev=(el,t,x,y,id)=>el.dispatchEvent(new PointerEvent(t,{pointerId:id,clientX:x,clientY:y,bubbles:true,cancelable:true})),L=document.getElementById('left'),out={},sim=n=>{const a=[__g.pos.x,__g.pos.z];for(let i=0;i<n;i++)__g.step(1/30,(window.T=(window.T||9)+1/30));return +(Math.hypot(__g.pos.x-a[0],__g.pos.z-a[1])/(n/30)).toFixed(2)};
+ const go=()=>__g.set({p:[8,-12],camYaw:1.57,yaw:-1.57});
+ const s=document.getElementById('stick').getBoundingClientRect(),cx=s.left+60,cy=s.top+60;
+ go();ev(L,'pointerdown',cx,cy,1);ev(window,'pointermove',cx,cy-34,1);sim(30);out.walk=sim(40);ev(window,'pointermove',cx,cy-60,1);sim(30);out.run=sim(30);
+ ev(window,'pointermove',cx,cy-110,1);ev(window,'pointerup',cx,cy-110,1);go();sim(30);out.locked=sim(30);out.cls=document.getElementById('stick').className;
+ ev(L,'pointerdown',cx,cy,2);ev(window,'pointerup',cx,cy,2);sim(30);out.stopped=sim(10);
+ for(const k of['hit','jump','roll','crouch']){go();const B=document.getElementById(k),q=B.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;out[k]=document.elementFromPoint(x,y)?.closest('button')?.id===k;ev(B,'pointerdown',x,y,3);ev(window,'pointerup',x,y,3);out[k+'_v']=sim(k==='roll'?20:5)}
+ return out});console.log(JSON.stringify(r));
+const wk=(o,k,n)=>p.evaluate(([o,k,n])=>{__g.set(o);dispatchEvent(new KeyboardEvent('keydown',{code:k}));for(let i=0;i<n;i++)__g.step(1/30,(window.T+=1/30));dispatchEvent(new KeyboardEvent('keyup',{code:k}));return[__g.pos.x.toFixed(1),(-__g.pos.z).toFixed(1)]},[o,k,n]);
+console.log('square -> alley',await wk({p:[0,-9],camYaw:0},'KeyW',500),'avenue end',await wk({p:[0,-41],camYaw:3.1416},'KeyW',900),'west wall',await wk({p:[-15,-12],camYaw:0},'KeyA',400));
+await open();console.log('second load downloads:',net.join()||'none');await p.evaluate(()=>{__g.set({p:[5,-9],camYaw:-2.4,pitch:-.2});for(let i=0;i<20;i++)__g.step(.1,(window.T=(window.T||5)+.1));__g.draw()});await p.screenshot({path:'c.png',timeout:90000});await b.close()})()

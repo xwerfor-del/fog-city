@@ -1,0 +1,2 @@
+const L=require('./lib.cjs');(async()=>{const{b,p}=await L.open();
+console.log(await p.evaluate(()=>{__g.enter();run(20);__g.draw();const U=__g.U;return JSON.stringify({gain:U.gain.value,nl:U.nl.value,lin:U.lin.value,la:U.la.value,lp:U.lp.value,lc:U.lc.value,fog:[__g.FOG,U.fogD.value,U.airK.value],mix:U.pMix.value,lmax:U.lmax.value,n:__g.ALLL.length,z:__g.zones.map(z=>[z.zone,z.g.visible,z.bb,z.g.children.length,z.g.children.filter(c=>c.visible).length])})}));await b.close()})()

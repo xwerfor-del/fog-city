@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الزقاق</title>
+<meta name="claude:search" content="Playable 3D scene: a narrow old-town alley at night in the rain, with wet cobblestones, gas lamps, brick buildings, a dead end to hide in and a room to enter. A masked man in a fedora and long coat walks, runs, crouches, rolls and punches with a touch joystick or keyboard. Dark third-person stealth game look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100dvh;overflow:hidden;background:#05070a;color:#e9e4d8;color-scheme:dark;font:16px/1.5 "Segoe UI",Tahoma,"Geeza Pro",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 52%,#000000a8 118%)}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:#05070a;z-index:3;transition:opacity 1.2s}
+#load h1{font:600 44px/1.1 inherit;font-family:inherit;margin:0}
+#bar{width:220px;height:2px;background:#22262c}#bar i{display:block;height:100%;width:0;background:#d8963f}
+#go{display:none;width:auto;height:52px;padding:0 34px;border-radius:4px;font-size:18px;background:#d8963f;color:#140d05;border:0}
+#stick{position:fixed;left:22px;bottom:34px;width:124px;height:124px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff0a}
+#knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#e9e4d888}
+#btns{position:fixed;right:16px;bottom:30px;display:grid;grid-template-columns:repeat(3,64px);gap:10px;direction:ltr}
+button{height:64px;border-radius:50%;border:1px solid #ffffff38;background:#0c1015a0;color:#e9e4d8;font:600 14px/1 inherit;font-family:inherit;padding:0}
+#btns button:active,button.on{background:#d8963f;color:#140d05;border-color:#d8963f}
+button:focus-visible{outline:2px solid #fff}
+</style></head><body>
+<div id="vig"></div>
+<div id="stick"><div id="knob"></div></div>
+<div id="btns"><button id="jab">ضربة</button><button id="cross">لكمة</button><button id="jump">قفز</button><button id="crouch">انخفاض</button><button id="roll">دحرجة</button><button id="run">ركض</button></div>
+<div id="load"><h1>الزقاق</h1><div id="msg">عم يتحمّل</div><div id="bar"><i></i></div><button id="go">ادخل</button></div>
+<script type="module" src="main.js"></script>
+</body></html>

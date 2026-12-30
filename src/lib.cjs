@@ -1,0 +1,6 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');
+exports.open=async(o={})=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:o.vp||{width:844,height:390},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(280000);p.on('console',m=>/Driver|GPU stall/.test(m.text())||console.log('·',m.text().slice(0,1200)));p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
+await c.route('https://cdn.jsdelivr.net/npm/three@*/**',r=>{const u=r.request().url().replace(/.*three@[^/]+/,'node_modules/three');r.fulfill({body:fs.readFileSync(u),contentType:'text/javascript'})});
+if(o.save)await c.addInitScript(s=>localStorage.getItem('fogcity')||localStorage.setItem('fogcity',s),JSON.stringify(o.save));
+await p.goto('http://127.0.0.1:8124/alley/out/');await p.waitForFunction(()=>window.__g&&document.getElementById('lobby').style.display==='grid',null,{timeout:280000});if(o.all!==false){await p.evaluate(()=>__g.stop());await p.waitForFunction(()=>__g.ready(),null,{timeout:280000})}
+await p.evaluate(()=>{window.T=100;window.run=(n,dt=1/30)=>{for(let i=0;i<n;i++)__g.step(dt,T+=dt)}});return{b,p}};
